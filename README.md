@@ -7,7 +7,7 @@
 Согласуйте план разработки в чате или в файле проекта. Передайте его AutShift одной командой.
 
 ```text
-$night-shift Сводка в 06:00 МСК.
+$autshift Сводка в 06:00 МСК.
 ```
 
 Координатор распределит задачи по рабочим чатам, проверит изменения вместе и к выбранному времени соберёт один отчёт. Если работа ещё идёт, он продолжит её без повторной команды.
@@ -18,31 +18,31 @@ $night-shift Сводка в 06:00 МСК.
 
 ## Установка
 
-Скопируйте каталог [`skills/night-shift`](skills/night-shift) целиком в каталог навыков Codex. Итоговый путь по умолчанию — `~/.codex/skills/night-shift/SKILL.md`. Если задан `CODEX_HOME`, используйте его вместо `~/.codex`. Для установки из закрытого репозитория понадобится доступ к нему.
+Скопируйте каталог [`skills/autshift`](skills/autshift) целиком в каталог навыков Codex. Итоговый путь по умолчанию — `~/.codex/skills/autshift/SKILL.md`. Если задан `CODEX_HOME`, используйте его вместо `~/.codex`.
 
-В PowerShell с настроенным GitHub CLI можно установить навык так.
+Для установки через PowerShell понадобится Git.
 
 ```powershell
-gh repo clone Dakstar-cool/AutShift
+git clone --depth 1 https://github.com/Dakstar-cool/AutShift.git
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось клонировать AutShift' }
 $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
 $skills = Join-Path $homeDir 'skills'
-$target = Join-Path $skills 'night-shift'
-if (Test-Path -LiteralPath $target) { throw 'Навык night-shift уже установлен' }
+$target = Join-Path $skills 'autshift'
+if (Test-Path -LiteralPath $target) { throw 'Навык autshift уже установлен' }
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Copy-Item -LiteralPath './AutShift/skills/night-shift' -Destination $target -Recurse
+Copy-Item -LiteralPath './AutShift/skills/autshift' -Destination $target -Recurse
 ```
 
-Откройте проект в Codex и вызовите `$night-shift`. Если согласованного плана нет, координатор предложит его составить. Если время сводки не задано, он предложит его выбрать и начнёт работу по готовому плану, не дожидаясь ответа о времени.
+Откройте проект в Codex и вызовите `$autshift`. Если согласованного плана нет, координатор предложит его составить. Если время сводки не задано, он предложит его выбрать и начнёт работу по готовому плану, не дожидаясь ответа о времени.
 
 ## Управление сменой
 
 | Что нужно | Что написать в Codex |
 |---|---|
-| Выполнить текущий план | `$night-shift` |
-| Ограничить параллелизм | `$night-shift До трёх чатов, без push.` |
-| Задать время остановки | `$night-shift Сводка в 06:00 МСК. Заверши работу до 08:00 МСК.` |
-| Получить только план | `$night-shift Подготовь план и дождись моего одобрения.` |
+| Выполнить текущий план | `$autshift` |
+| Ограничить параллелизм | `$autshift До трёх чатов, без push.` |
+| Задать время остановки | `$autshift Сводка в 06:00 МСК. Заверши работу до 08:00 МСК.` |
+| Получить только план | `$autshift Подготовь план и дождись моего одобрения.` |
 
 ### Как распределяется работа
 
@@ -57,10 +57,10 @@ Copy-Item -LiteralPath './AutShift/skills/night-shift' -Destination $target -Rec
 Из корня репозитория можно проверить скрипт и запустить тесты.
 
 ```sh
-python -I -B skills/night-shift/scripts/resources.py
+python -I -B skills/autshift/scripts/resources.py
 python -B -m unittest discover -s tests -v
 ```
 
 ## Материалы
 
-[Правила координатора](skills/night-shift/SKILL.md) · [Примеры заданий](skills/night-shift/references/requests.md) · [Ресурсы](skills/night-shift/references/resources.md) · [Продолжение после паузы](skills/night-shift/references/continuity.md)
+[Правила координатора](skills/autshift/SKILL.md) · [Примеры заданий](skills/autshift/references/requests.md) · [Ресурсы](skills/autshift/references/resources.md) · [Продолжение после паузы](skills/autshift/references/continuity.md)

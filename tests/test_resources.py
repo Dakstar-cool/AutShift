@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/night-shift/scripts/resources.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/autshift/scripts/resources.py"
 probe = runpy.run_path(str(SCRIPT))
 
 
