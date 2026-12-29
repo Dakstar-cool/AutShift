@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"
+     role="img" aria-labelledby="title desc">
+  <title id="title">AutShift</title>
+  <desc id="desc">Белая стрелка клавиши Shift с полумесяцем над медной чертой.</desc>
+  <rect x="1" y="1" width="94" height="94" rx="22" fill="#191A1E" stroke="#52545C" stroke-width="2"/>
+  <path fill="#FAF9F6" d="M48 13 83 49H65V69H31V49H13Z"/>
+  <path fill="#191A1E" d="M51 33a13 13 0 1 0 10 18A14 14 0 0 1 51 33Z"/>
+  <path fill="#EFA96A" d="M31 75H65V81H31Z"/>
+</svg>
