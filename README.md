@@ -1,88 +1,88 @@
 <p align="center">
-  <img src="assets/readme/autshift.svg" width="84" height="84" alt="AutShift — полумесяц на клавише Shift">
+  <img src="assets/readme/autshift.svg" width="84" height="84" alt="AutShift — a crescent moon on the Shift key">
 </p>
 <h1 align="center">AutShift</h1>
-<p align="center"><strong>Ночная смена для Codex</strong></p>
-<p align="center"><strong>Русский</strong> · <a href="./README.en.md" lang="en">English</a></p>
+<p align="center"><strong>The night shift for Codex</strong></p>
+<p align="center"><strong>English</strong> · <a href="./README.ru.md" lang="ru">Русский</a></p>
 
-AutShift берёт согласованный план разработки, распределяет задачи по рабочим чатам Codex и проверяет, как изменения работают вместе. В выбранное время вы получаете одну сводку по всему проекту.
+AutShift takes a development plan you've approved, assigns tasks to Codex chats, and checks that the changes work together. You get one progress report for the whole project at the time you choose.
 
-## Установка одной командой
+## Install with one command
 
-Скопируйте эту строку и отправьте её **в чат Codex**.
+Copy this line and send it **in a Codex chat**.
 
 ```text
 $skill-installer https://github.com/Dakstar-cool/AutShift/tree/main/skills/autshift
 ```
 
-После успешной установки `$autshift` будет доступен со следующего сообщения. Установка сама по себе не запускает работу.
+Once installation succeeds, you can use `$autshift` in your next message. Installation alone won't start a shift.
 
 <details>
-<summary>Установка вручную или через PowerShell</summary>
+<summary>Install manually or with PowerShell</summary>
 
-Скопируйте каталог [`skills/autshift`](skills/autshift) целиком в каталог навыков Codex. Итоговый путь по умолчанию — `~/.codex/skills/autshift/SKILL.md`. Если задан `CODEX_HOME`, используйте его вместо `~/.codex`.
+Copy the entire [`skills/autshift`](skills/autshift) folder into your Codex skills directory. The default path to the skill file is `~/.codex/skills/autshift/SKILL.md`. If you've set `CODEX_HOME`, use it in place of `~/.codex`.
 
-Для установки через PowerShell понадобится Git.
+The PowerShell commands below require Git.
 
 ```powershell
 git clone --depth 1 https://github.com/Dakstar-cool/AutShift.git
-if ($LASTEXITCODE -ne 0) { throw 'Не удалось клонировать AutShift' }
+if ($LASTEXITCODE -ne 0) { throw 'Could not clone AutShift' }
 $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
 $skills = Join-Path $homeDir 'skills'
 $target = Join-Path $skills 'autshift'
-if (Test-Path -LiteralPath $target) { throw 'Навык autshift уже установлен' }
+if (Test-Path -LiteralPath $target) { throw 'AutShift is already installed' }
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
 Copy-Item -LiteralPath './AutShift/skills/autshift' -Destination $target -Recurse
 ```
 
 </details>
 
-## Первая смена
+## Your first shift
 
-Откройте проект в Codex. Если вы уже согласовали план в чате или в файле проекта, отправьте короткую команду на своём языке.
+Open your project in Codex. If you've already agreed on a plan in the chat or in a project file, send a short message in your language.
 
 ```text
-$autshift Сводка в 06:00 МСК.
+$autshift Report at 06:00 UTC+3.
 ```
 
-AutShift задаёт вопросы и присылает отчёты на языке вашего обращения. Команда `$autshift` без текста сохраняет язык разговора. Вы также можете явно попросить отвечать на другом языке.
+AutShift asks questions and sends reports in the language of your request. Sending `$autshift` on its own keeps the conversation's language. You can also ask for replies in a different language.
 
-Если плана нет, AutShift предложит его составить и дождётся одобрения. Если запустить `$autshift` без указания времени, координатор предложит выбрать час для сводки и начнёт работу по готовому плану, не дожидаясь ответа о времени.
+If there's no plan, AutShift offers to draft one and waits for your approval. If you send `$autshift` without a report time, the coordinator asks when you'd like an update and starts work on the approved plan while you decide.
 
-**Пример утренней сводки**
+**Example morning report**
 
-> К 06:00 проверены три из пяти сценариев импорта. Повторная загрузка файла больше не создаёт дубли. Проверка отмены ещё идёт, восстановление после обрыва предстоит проверить. Продолжаю работу.
+> As of 06:00, three of five import scenarios have passed. Uploading the same file twice no longer creates duplicates. The cancellation test is running, and recovery after a lost connection still needs testing. Work continues.
 
-После сводки работа продолжается до выполнения плана в пределах заданных ограничений. Чтобы остановить её к определённому часу, укажите срок отдельно.
+After the report, work continues until the plan is complete, subject to your limits. To stop at a specific time, give a separate deadline.
 
-## Управление сменой
+## Control the shift
 
-| Что нужно | Что написать в Codex |
+| Goal | Message to send in Codex |
 |---|---|
-| Выполнить текущий план | `$autshift` |
-| Ограничить параллелизм | `$autshift До трёх чатов, без push.` |
-| Задать время остановки | `$autshift Сводка в 06:00 МСК. Заверши работу до 08:00 МСК.` |
-| Получить только план | `$autshift Подготовь план и дождись моего одобрения.` |
+| Run the current plan | `$autshift` |
+| Limit parallel work | `$autshift Use at most three chats. Don't push.` |
+| Set a stop time | `$autshift Report at 06:00 UTC+3. Stop by 08:00 UTC+3.` |
+| Get a plan only | `$autshift Draft a plan and wait for my approval.` |
 
-### Как распределяется работа
+### How AutShift assigns work
 
-Координатор поручает связанные правки одному исполнителю, а для независимых задач подбирает модели и уровни рассуждения. Он учитывает доступные данные о лимитах Codex, загрузке процессора, памяти и свободном месте на дисках. Пока сборка занимает стенд, другой чат может провести ревью в существующей копии.
+The coordinator keeps related changes with one worker and chooses a model and reasoning level for each independent task. It considers available Codex usage limits, CPU load, memory, and free disk space. For example, while a build occupies the test environment, another chat can review code in an existing checkout.
 
-Возможности зависят от среды Codex. Если отдельные чаты недоступны, работа может продолжиться в текущем. Для доставки сводки к заданному времени нужен планировщик. Навык соблюдает правила проекта и выданные разрешения. Для публикации или изменения рабочих служб нужно явное разрешение.
+Features depend on your Codex environment. If separate chats are unavailable, work can continue in the current chat. Timed reports require a scheduler. AutShift follows project rules and respects the permissions you've granted. Publishing or changing production services requires explicit permission.
 
-### Проверка ресурсов
+### Check local resources
 
-Скрипт читает локальные показатели и выводит JSON. Для замеров CPU и памяти нужен `psutil`. Без него доступны данные о дисках и числе логических процессоров. Параметр `--nvidia` добавляет запрос к локальной `nvidia-smi`, если она установлена. Значение `null` означает, что показатель получить не удалось.
+The resource script reads local metrics and prints JSON. CPU load and available memory require `psutil`. Without it, you still get disk space and logical CPU counts. Pass `--nvidia` to query a local installation of `nvidia-smi`. A `null` value means the reading was unavailable.
 
-Из корня репозитория можно проверить скрипт и запустить тесты.
+Run the resource check and tests from the repository root.
 
 ```sh
 python -I -B skills/autshift/scripts/resources.py
 python -B -m unittest discover -s tests -v
 ```
 
-## Материалы
+## Further reading
 
-Инструкции и справочные материалы навыка написаны на английском.
+The skill instructions and reference files are in English.
 
-[Правила координатора](skills/autshift/SKILL.md) · [Примеры заданий](skills/autshift/references/requests.md) · [Ресурсы](skills/autshift/references/resources.md) · [Продолжение после паузы](skills/autshift/references/continuity.md)
+[Coordinator instructions](skills/autshift/SKILL.md) · [Example requests](skills/autshift/references/requests.md) · [Resource checks](skills/autshift/references/resources.md) · [Resuming work](skills/autshift/references/continuity.md)
