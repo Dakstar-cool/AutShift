@@ -1,4 +1,4 @@
 interface:
   display_name: "AutShift"
-  short_description: "Выполнение плана в рабочих чатах с подбором моделей"
-  default_prompt: "$autshift Выполни согласованный план проекта. Создай рабочие чаты, подбери для каждого модель и уровень рассуждения и раздай задания. Если плана нет, сначала предложи его составить."
+  short_description: "Coordinate overnight coding tasks and progress reports"
+  default_prompt: "$autshift Run the agreed project plan. Create worker chats, choose a model and reasoning level for each, and assign tasks. If there is no plan, offer to draft one first."

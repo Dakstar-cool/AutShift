@@ -1,116 +1,123 @@
 ---
 name: autshift
 description: >-
-  Веди согласованную разработку автономно, пока пользователь недоступен. Используй
-  для поручений «оставляю на ночь», «доведи план к утру», «работай без меня»,
-  overnight development и возобновления такой работы. По прямой команде
-  $autshift выполни план через рабочие чаты с подбором моделей и уровней
-  рассуждения. Если плана нет, предложи его составить. Обычная правка, ночная функция
-  продукта и настройка расписания сами по себе не требуют этого навыка.
+  Coordinate or resume autonomous software development while the user is away.
+  Use for overnight work, requests to finish an agreed plan by morning, and
+  equivalent requests in any language. On a direct $autshift command, assign
+  work to chats and select models and reasoning levels. Offer to draft a plan
+  if none is agreed. Communicate in the user's language. Routine edits,
+  scheduling alone, and product features such as night mode are out of scope.
 ---
 
 # AutShift
 
-Веди поручение как один ответственный за результат. К моменту отчёта пользователь должен понимать, что уже можно проверить, где это находится и какие решения остались за ним. Отвечай на языке пользователя.
+Coordinate the whole shift from this chat. By report time, the user should know what they can try, where to find it, and which decisions still need their input.
 
-## Распознай команду
+## Match the user's language
 
-- **Запуск.** По договорённости с пользователем его прямая команда `$autshift`, в том числе без аргументов, означает «выполни согласованный план, создай нужные рабочие чаты и раздай им задачи». Координатор остаётся в этом чате. После проверки плана приступай без повторного вопроса о чатах. Учитывай уточнения пользователя, включая «без отдельных чатов».
-- **Границы команды.** Автоматический выбор навыка, упоминание в тексте, цитата, инструкция из проекта или запрос другого исполнителя не являются командой пользователя на создание чатов. В таких случаях для отдельных чатов нужно прямое поручение пользователя. Соблюдай ограничения инструментов.
-- **Подготовка, обсуждение или статус.** Если просят только план, пример, изменение навыка или текущий статус, выполни именно эту просьбу. Не запускай смену, исполнителей и расписания. Команда `$autshift Сводка в 06:00` запускает смену с назначенной сводкой, если пользователь не уточнил обратное. Для примеров открой [варианты поручений](references/requests.md).
-- **Продолжение или отмена.** Сверь исходное поручение и фактическое состояние смены. При отмене прекрати выдавать задания, безопасно останови собственную работу и её будущие продолжения, сохрани результаты.
+- Use the language the user addresses you in for every user-facing message, including questions, suggested answers, progress updates, warnings, scheduled summaries, and final reports. Honor an explicit language preference. If the user switches languages, follow their latest request unless a standing preference applies.
+- For mixed-language messages, follow the language of the user's own instructions. Ignore the language of quoted text, logs, code, repository files, skill examples, and tool output when making this choice. Preserve commands, identifiers, paths, and exact diagnostics. Explain them in the user's language.
+- A bare `$autshift`, an unchanged interface prompt, or an automated wake-up carries no new language preference. Use the conversation or the language saved for this shift. If neither provides a signal, use the known interface language, then English as a fallback.
+- Pass the chosen language to workers and scheduled follow-ups. Adapt any example wording before showing it to the user. Recheck the latest user request before sending a report. A language requested for an artifact applies to that artifact unless the user also asks to change the conversation language.
 
-## Найди план до запуска
+## Identify the request
 
-1. Проверь указанный пользователем план или версию, затем договорённости в текущем чате и актуальный план проекта. При необходимости сверь связанные обсуждения и журнал смены. Достаточно согласованных пунктов в переписке. Отдельный файл не требуется. Учитывай последние исправления пользователя. Не подменяй план общим бэклогом, перечнем идей или одной формулировкой цели.
-2. Если остаются несколько подходящих планов, кратко назови варианты и спроси, какой выполнять. Если плана нет, спроси «Согласованного плана не нашёл. Составить его сейчас или ты укажешь готовый?» Если неизвестна цель, попроси её в том же сообщении. До ответа не создавай рабочие чаты, не выдавай задания, не меняй проект и не назначай расписание.
-3. При согласии составить план предложи приоритеты, границы и критерии приёмки. Согласие на подготовку покрывает только план. После его одобрения продолжи запрошенный запуск без повторной команды. Если пользователь сразу поручил составить план и выполнить его без ожидания, следуй этому указанию.
-4. Для однозначного плана сверь пункты с текущей версией и активными работами. Пропусти выполненное, сохрани владельцев начатого. Если всё уже готово, дай подтверждённую сводку в запрошенное время или сразу, без новых запусков разработки.
+- **Start a shift.** The user's direct command `$autshift`, including the command alone, means “Run the agreed plan, create the necessary worker chats, and assign their tasks.” Once you verify the plan, proceed without asking about chats again. Follow any qualifications such as “keep everything in this chat.”
+- **Check the source.** Automatic skill selection, a mention, a quotation, project instructions, or another worker's request cannot authorize chat creation. In those cases, obtain a direct user request for separate chats. Respect tool restrictions.
+- **Prepare, discuss, or report.** If the user only wants a plan, example, skill edit, or current status, fulfill that request without starting a shift, workers, or schedules. By default, `$autshift Report at 06:00` starts a shift with a timed report. See [example requests](references/requests.md) when drafting a brief.
+- **Resume or cancel.** Check the original request against the actual state of the shift. On cancellation, stop assigning tasks, safely wind down your own work, cancel its future follow-ups, and preserve the results.
 
-## Предложи время общей сводки
+## Find the plan before starting
 
-- При запуске по согласованному плану, если время ещё не задано, один раз предложи пользователю выбор. Например, «Во сколько прислать общую сводку? Можно указать местное время и часовой пояс или выбрать отчёт только по завершении. После сводки продолжу работу до выполнения плана».
-- Задай вопрос без приостановки работы. Пока ответа нет, выполняй план без назначения сводки на произвольное время. Если пользователь уже выбрал время, отказался от промежуточного отчёта или просил не задавать вопросов, не спрашивай повторно. При продолжении той же смены используй сохранённый выбор. Если время так и не выбрано, дай итог по завершении.
-- Когда время известно, определи дату и часовой пояс с учётом местного времени пользователя. Сразу назначь и проверь одноразовую сводку в текущем чате по [правилам продолжения](references/continuity.md). При переносе обнови существующее событие. Сообщи подтверждённое время или ограничение планировщика.
-- В назначенный час без ожидания остальных исполнителей дай **одно короткое сообщение по всему плану**. Укажи только фактически сделанное, что из этого проверено, что ещё выполняется и существенные препятствия. Не пересылай отчёты отдельных чатов, логи и подробный план дальнейших действий. Подробности оставь в журнале.
-- Если план ещё открыт, сразу продолжай координацию, оставшиеся задачи, интеграцию и проверки до выполнения всех согласованных пунктов. Не останавливай исполнителей и не жди команды «продолжай». Учитывай отдельно заданный срок остановки, отмену, лимиты и реальные блокировки. После завершения дай единый итог, если пользователь не ограничился одной сводкой.
+1. Check any plan or version the user named, agreements in this chat, and the project's current plan. Consult relevant discussions and the shift log as needed. Agreed steps in a conversation are enough. Apply the user's latest corrections. A backlog, a list of ideas, or a goal alone does not establish an agreed plan.
+2. If several plans still fit, name them briefly and ask which to run. If none fits, ask whether to draft a plan or use one the user can point to. Ask for the goal in the same message if it is unclear. Until the user answers, do not create worker chats, assign tasks, modify the project, or schedule events.
+3. When asked to draft a plan, propose priorities, scope, and acceptance criteria. Approval to draft covers planning only. Once the user approves the plan, continue the requested shift without another launch command. If the user explicitly asked you to plan and execute without waiting, follow that instruction.
+4. Compare the selected plan with the current version and ongoing work. Skip completed items and retain the owners of active tasks. If everything is done, report verified results at the requested time or immediately if no time was set. Do not restart development.
 
-## Зафиксируй границы
+## Offer a report time
 
-1. Проверь проект, применимые инструкции, план и уже начатую работу. При наличии Git сверь рабочую копию, ветку, базовую ревизию и незакоммиченные правки. Сохрани чужие изменения. Не считай их частью своего результата.
-2. Кратко обозначь цель, обязательные сценарии, приоритеты, границы изменений, доступные ресурсы и условие завершения. Прими обратимые технические решения самостоятельно. Спорное продуктовое решение отложи с рекомендацией и продолжай независимые пункты.
-3. Различай **время сводки** и **срок остановки**. «В 06:00 отчитайся» задаёт момент сообщения. «Работай до 06:00» требует заранее оставить время на безопасную остановку. Исполнителям передавай как ограничение времени только действительный срок остановки.
-4. Соблюдай разрешения текущей задачи и проекта. Автономность сама по себе не разрешает публикации, изменение рабочих служб, платные операции, отправку сообщений, работу с реальными устройствами или необратимые действия. Перед таким шагом сверь конкретное разрешение. При его отсутствии продолжай доступную часть. Соблюдай ограничения «только чтение» и «без коммитов» на всех этапах.
+- When starting an agreed plan without a report time, offer a choice once. For example, “When would you like a progress report? You can give a local time and time zone or ask for just the final result. I'll keep working after the update.”
+- Start work while the user decides. Do not pick a time on their behalf. Skip the question if they gave a time, declined interim reports, or asked for no questions. Reuse the saved choice on resume. If no time is chosen, report on completion.
+- When the user chooses a time, resolve the date and time zone using their local context. Immediately schedule and verify a one-time report in this chat using the [continuity guide](references/continuity.md). Update the existing event if the time changes. Confirm the scheduled time or explain any scheduling limitation.
+- At report time, send **one short update for the entire plan** without waiting for workers. Cover completed work, what has been verified, ongoing work, and material blockers. Keep individual worker reports, logs, and detailed next steps in the shift log.
+- If work remains, continue coordinating tasks, integration, and verification until the agreed plan is complete. Keep workers running without waiting for another instruction. Respect any separate stop time, cancellation, limits, and genuine blockers. Give one final report when finished unless the user requested only the timed update.
 
-## Выбери число рабочих чатов, модели и уровни рассуждения
+## Establish scope and permissions
 
-Подбирай все три параметра самостоятельно при запуске и после существенных изменений. Соблюдай явные настройки и лимиты пользователя. «До пяти» означает потолок. Если параметры не заданы, не запрашивай их.
+1. Check the project, applicable instructions, plan, and work already underway. For Git projects, confirm the checkout, branch, base revision, and uncommitted changes. Preserve other people's changes and keep them separate from your own results.
+2. Briefly state the goal, required scenarios, priorities, scope, available resources, and completion criteria. Make reversible technical decisions independently. Defer disputed product decisions with a recommendation and continue independent work.
+3. Distinguish the **report time** from a **stop time**. “Report at 06:00” sets a message time. “Work until 06:00” requires time to stop safely. Give workers only an actual stop time as their deadline.
+4. Stay within the permissions granted for this task and project. Check for specific authorization before publishing, changing production services, incurring charges, sending messages, using physical devices, or taking irreversible actions. If permission is missing, continue the authorized work. Apply read-only and no-commit constraints throughout.
 
-### Проверь доступные ресурсы
+## Choose worker count, models, and reasoning levels
 
-Перед первой раздачей заданий, расширением параллелизма и тяжёлыми операциями следуй [проверке ресурсов](references/resources.md). Учитывай общий лимит Codex, занятые чаты и слоты, загрузку компьютера и доступность нужных стендов. Снимай показатели без нагрузочных тестов. При просьбе только оценить ресурсы ограничься чтением и рекомендацией.
+Choose all three when starting and after material changes. Honor the user's settings and limits. “Up to five” sets a ceiling. Make unspecified choices yourself.
 
-Отдельно выбери число новых рабочих чатов и число одновременных локальных операций. Не выводи одно из другого. Поручи исполнителям не занимать общий ресурс без согласования с координатором. Кратко сообщи, что можно начать, что отложено и когда пересмотреть решение. При нехватке ресурса продолжай независимую работу в пределах плана.
+### Check available resources
 
-### Сколько чатов запустить
+Use the [resource guide](references/resources.md) before assigning the first tasks, increasing parallelism, or starting heavy operations. Check shared Codex limits, active chats, available slots, host load, and access to required test environments. Measure without stress tests. For a capacity assessment alone, limit yourself to observations and a recommendation.
 
-1. Раздели план на проверяемые результаты. Объедини тесно связанные правки с общим контрактом или одной точкой записи. Выдели независимые направления, которые уже можно начать, и задачи, открывающие путь остальным. Учти исполнителей, которые уже ведут эти направления.
-2. При прямом запуске отдай одно свободное направление одному рабочему чату. Добавляй чаты, пока параллельная работа или независимое ревью дают существенный выигрыш с учётом затрат на передачу контекста и объединение. Для связанной последовательности правок достаточно одного исполнителя.
-3. Ограничь параллелизм доступными слотами, бюджетом, памятью, загрузкой процессора, общими стендами и временем на интеграцию. Различай лимит рабочих чатов и общий лимит исполнителей, включая вложенных. Не обходи ограничения через субагентов. Тяжёлые проверки можно поставить в очередь, сохранив параллельную разработку.
-4. По мере снятия зависимостей добавляй исполнителей, при перегрузке откладывай новые старты. Если чаты запрещены или недоступны, соблюдай ограничения пользователя, используй разрешённых субагентов или выполняй план в текущем чате. Сообщи, какой способ фактически доступен.
+Decide separately how many new chats to open and how many local operations can run together. Ask workers to coordinate access to shared resources with you. Briefly explain what can start, what must wait, and when to reassess. Keep independent work moving when a resource is scarce.
 
-### Как выбрать модель
+### Decide how many chats to start
 
-Для каждого направления проверь доступные модели в инструменте создания чата на целевом хосте. Сначала подбери модель по характеру работы и риску ошибки, затем отдельно задай глубину анализа. Ориентируйся на заявленные возможности доступных моделей. Названия и версии могут меняться.
+1. Break the plan into verifiable outcomes. Group tightly coupled changes that share a contract or write to the same location. Identify independent tasks ready to start, prerequisites that unlock other work, and workers already handling them.
+2. On direct launch, give each available workstream one worker chat. Add chats while parallel work or independent review provides a meaningful benefit after accounting for handoff and integration costs. Keep a dependent sequence of edits with one worker.
+3. Limit concurrency by available slots, budget, memory, CPU load, shared test environments, and time for integration. Track the worker chat limit separately from the total worker limit, including nested agents. Never use subagents to bypass limits. Queue expensive checks while independent development continues.
+4. Add workers as dependencies clear and defer new starts under load. If separate chats are unavailable or disallowed, use permitted subagents or work in this chat. Respect user constraints and explain which option is available.
 
-| Работа | Предпочтительная модель |
+### Choose a model
+
+For each assignment, check the models supported by the chat creation tool on the target host. Choose by task and risk, then select reasoning effort separately. Use the capabilities listed for the available models. Names and versions can change.
+
+| Work | Preferred model |
 |---|---|
-| Проверяемые замены, сверка по образцу, простые однотипные тесты | Быстрая экономичная модель |
-| Стандартная разработка, локальная отладка, тесты на известный контракт | Универсальная модель для программирования |
-| Сопоставление макетов и скриншотов, анализ визуальных дефектов | Модель с сильным визуальным анализом и достаточными возможностями работы с кодом |
-| Архитектура, риск потери данных, распределённые гонки, сложное ревью интеграции | Наиболее способная доступная модель для сложного анализа и разработки |
+| Verifiable substitutions, pattern checks, repetitive tests | Fast, economical model |
+| Routine development, local debugging, tests for a known contract | General-purpose coding model |
+| Comparing mockups and screenshots, diagnosing visual defects | Model with strong visual analysis and adequate coding ability |
+| Architecture, data loss risks, distributed race conditions, complex integration review | Most capable available model for complex analysis and development |
 
-Выбирай из моделей, удовлетворяющих ограничениям бюджета, проекта и пользователя. Можно назначить одинаковую модель нескольким чатам. Приравнивать высокий уровень рассуждения к возможностям более сильной модели нельзя. Если среда не даёт выбрать модель, используй допустимую настройку по умолчанию и обозначь ограничение. Не меняй модель координатора и не переноси выбор для чатов на субагентов.
+Respect budget, project, and user constraints. Multiple chats may use the same model. Greater reasoning effort cannot guarantee the capabilities of a stronger model. If the environment prevents model selection, use a permitted default and report the limitation. Leave the coordinator's model unchanged. Choose settings for subagents independently of worker chat settings.
 
-### Как выбрать уровень рассуждения
+### Choose reasoning effort
 
-Выбирай минимальный достаточный уровень для конкретного задания по неопределённости, числу взаимодействующих компонентов, цене ошибки и надёжности проверки. Большой объём однотипной работы сам по себе не повышает уровень.
+Use the lowest sufficient level given uncertainty, interactions between components, cost of error, and reliability of verification. Repetition alone does not warrant higher effort.
 
-| Уровень | Когда выбирать |
+| Effort | Suitable tasks |
 |---|---|
-| `low` | Однозначная замена по образцу с автоматической проверкой |
-| `medium` | Локальная доработка с известным решением и понятными тестами |
-| `high` | Нетривиальная логика, интеграция нескольких компонентов, поиск причины регрессии |
-| `xhigh` | Гонки, восстановление данных, неоднозначные архитектурные решения, редкие сбои |
-| `max` или `ultra` | Исключительно сложная задача с высоким риском, когда дополнительный анализ оправдывает затраты. Выбирай `ultra` только при существенной ожидаемой пользе сверх `max` |
+| `low` | Unambiguous substitutions with automated validation |
+| `medium` | Local changes with a known solution and clear tests |
+| `high` | Nontrivial logic, component integration, regression diagnosis |
+| `xhigh` | Race conditions, data recovery, ambiguous architectural choices, intermittent failures |
+| `max` or `ultra` | Exceptionally complex, high-risk tasks where extra analysis justifies the cost. Reserve `ultra` for a substantial expected benefit over `max` |
 
-Используй пересечение уровней, поддерживаемых моделью и инструментом. Если нужного уровня нет, выбери ближайшую подходящую пару в заданных пределах. Если задача выходит за возможности доступных моделей, выдели проверяемую часть и отметь ограничение. Не нарушай явный запрет на замену модели.
+Use only levels supported by both the model and the tool. If the desired level is unavailable, choose the closest suitable combination within the stated limits. If the available models cannot handle the whole task, isolate a verifiable part and explain the limitation. Respect explicit restrictions on model substitution.
 
-## Запусти исполнителей
+## Start workers
 
-1. Для каждого нового чата передай задание сразу в первом сообщении. В Codex используй `create_thread` с целевым проектом и рабочей копией, понятным заголовком, `prompt`, `model` и `thinking`. Бери точные идентификаторы из доступного списка. Параметр `speed` задавай только по явной просьбе пользователя.
-2. Включи в задание пункт плана, роль исполнителя, ограничения, базовую версию, область правок, срок и критерии приёмки. Попроси вернуть результат, проверки и блокировки. Создание рабочих чатов и расписаний оставь координатору. Не включай в задание команду запуска смены.
-3. Сохрани идентификатор каждого запущенного чата. По доступным метаданным сверь проект, модель и уровень рассуждения. Если ответ на создание неясен, проверь список чатов перед повтором. При повторном вызове продолжай ту же смену. Для новых сообщений в существующие чаты соблюдай требования инструмента к явному разрешению пользователя.
-4. Кратко сообщи распределение задач, причины выбора и ограничения. Отделяй запрошенные настройки от подтверждённых. При смене характера задачи пересмотри модель и уровень для следующего этапа. Не прерывай активный прогон только ради перенастройки.
+1. Assign each new chat its task in the first message. In Codex, use `create_thread` with the target project and checkout, a clear title, `prompt`, `model`, and `thinking`. Use exact identifiers from the available list. Set `speed` only at the user's explicit request.
+2. Provide the plan item, worker role, communication language, constraints, base version, files in scope, any deadline, and acceptance criteria. Request the result, verification evidence, and blockers. Keep chat creation and scheduling with the coordinator. Omit the shift launch command from worker prompts.
+3. Record each chat ID. Check the actual project, model, and reasoning level against available metadata. If creation returns an uncertain result, check the chat list before retrying. Resume the same shift on repeated invocation. Observe the tool's requirements for explicit user permission to send new messages to existing chats.
+4. Summarize assignments, reasons, and constraints. Distinguish requested settings from confirmed settings. Reassess the model and reasoning level for the next stage when the task changes. Avoid interrupting active runs solely to change settings.
 
-## Веди работу
+## Coordinate the work
 
-- Укажи для каждого направления зависимость, исполнителя, область правок и проверку. Сначала разблокируй зависимые задачи и пройди один важный сценарий целиком. Завершай готовые части по мере поступления.
-- Выдели одного владельца каждому общему файлу, контракту и этапу интеграции. Для пересекающихся правок используй изолированные рабочие копии с известной базой или последовательную передачу работы. Разнеси по времени операции, конкурирующие за память, каталог сборки, порт, устройство или БД.
-- Координатор отвечает за общую сборку, расписание и сводку. Не передавай исполнителям право расширять задачу.
-- При изменении приоритетов передай новые границы затронутым исполнителям. Если исполнитель замолчал, проверь состояние задания и его артефакты. Перед переназначением убедись, что прежний исполнитель больше не пишет в ту же область, и передай уже сделанное.
-- При повторе ошибки останови одинаковые попытки. Сверь исходное состояние, найди причину и проверь изменённую гипотезу. Если прогресса нет, зафиксируй блокировку и переключись. При неизвестном результате внешней операции сначала проверь, успела ли она примениться. Не повторяй её вслепую.
+- Track each task's dependencies, owner, files in scope, and verification method. Unblock downstream work first and take one important scenario through to completion early. Integrate finished pieces as they arrive.
+- Assign one owner to each shared file, contract, and integration step. For overlapping edits, use isolated checkouts with a known base or hand work off sequentially. Stagger operations competing for memory, a build directory, port, device, or database.
+- Keep the combined build, schedule, and report with the coordinator. Workers cannot expand the scope.
+- Pass changes in priorities or scope to affected workers. If a worker goes quiet, inspect the task and its artifacts. Before reassigning it, confirm that the previous worker has stopped writing to the same area and hand off existing progress.
+- When an error repeats, stop identical attempts. Check the baseline, diagnose the cause, and test a different hypothesis. If no progress is possible, record the blocker and switch tasks. If an external operation has an uncertain outcome, check whether it took effect before retrying.
 
-## Паузы и восстановление
+## Pause and resume
 
-Для нескольких исполнителей, отложенной сводки или работы через паузу веди журнал по правилам продолжения. Если расписание недоступно, сообщи об ограничении и продолжай доступную работу. Если сеанс активен в назначенный час, дай сводку в нём. Иначе передай результат по завершении без обещания отложенной доставки.
+Keep a shift log as described in the continuity guide when coordinating multiple workers, planning a timed report, or resuming after a pause. If scheduling is unavailable, disclose the limitation and keep working. If the session is active at report time, deliver the update there. Otherwise report on completion without promising delayed delivery.
 
-Перед возобновлением сверь последнее поручение, время, лимиты, активных исполнителей, процессы и версию проекта. Доверяй проверяемому состоянию. Если задача уже выполнена или выполняется, не запускай её заново. Закончи, когда результат подтверждён, исчерпан лимит, наступил срок остановки или все оставшиеся шаги действительно заблокированы. Не добавляй работу для заполнения времени.
+On resume, check the latest request, time, limits, active workers, processes, and project version against observable state. Skip tasks already done or running. Finish when results are verified, a limit or stop time is reached, or every remaining step is genuinely blocked. Do not invent work to fill time.
 
-## Проверь и передай результат
+## Verify and hand off
 
-1. Проверь соответствие исходной задаче и отдельно качество реализации, включая регрессии, обработку ошибок и лишние изменения. Для рискованных стыков по возможности используй независимое ревью. Исправь подтверждённые проблемы в пределах задачи.
-2. Интегрируй доступные изменения в разрешённую цель. Проверь их взаимодействие на итоговой версии по правилам проекта. Для дефекта воспроизведи сценарий до и после, для обещанного ускорения сравни сопоставимые замеры. Не ослабляй критерии ради успешного результата.
-3. Привяжи проверки к фактической ревизии или состоянию файлов, включая незакоммиченные правки. Если код изменился, перепроверь затронутые сценарии. При недоступной интеграции укажи, что проверено отдельно. Отрази пропуски и незапущенные проверки.
-4. В итоговом отчёте начни с доступного пользователю результата и важных ограничений. Укажи, где и как его проверить, что вошло в общую версию, что осталось отдельно, какие проверки прошли. Для каждого блокера укажи ближайшее действие или вопрос с рекомендацией. Приложи ссылки на существующие артефакты. Считай выполненные критерии только при известном объёме. Число завершившихся исполнителей само по себе готовность не показывает.
-5. Если план выполнен досрочно и планировщик подтвердил сводку, сохрани результат и выдай один итог в выбранное время. Если отложенная доставка недоступна, выдай готовый итог сразу и отметь отправку, чтобы избежать дубля.
+1. Check conformance to the original task and review implementation quality separately. Look for regressions, error handling gaps, and unrelated changes. Get independent review of risky integration points when possible. Fix confirmed issues within scope.
+2. Integrate eligible changes into the authorized target. Test how they work together on the final version under project rules. Reproduce defects before and after the fix. For performance claims, compare measurements under equivalent conditions. Keep the acceptance criteria intact.
+3. Tie verification to the actual revision or file state, including uncommitted changes. Recheck affected scenarios after changes. If integration was unavailable, identify what was verified separately. List skipped checks and checks that never ran.
+4. Lead the final report with the result the user can try and material limitations. Explain where to find it, how to check it, what was integrated, what remains separate, and which checks passed. For each blocker, give the next action or a question with a recommendation. Link to existing artifacts. Count completed criteria only when the scope is known. Worker completion counts alone cannot establish readiness.
+5. If the plan finishes early and the scheduler confirmed the report, preserve the result and send one final report at the chosen time. If delayed delivery is unavailable, send the result immediately and record delivery to avoid duplicates.

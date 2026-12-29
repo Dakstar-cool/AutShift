@@ -39,11 +39,13 @@ Copy-Item -LiteralPath './AutShift/skills/autshift' -Destination $target -Recurs
 
 ## Your first shift
 
-Open your project in Codex. If you've already agreed on a plan in the chat or in a project file, send a short message.
+Open your project in Codex. If you've already agreed on a plan in the chat or in a project file, send a short message in your language.
 
 ```text
 $autshift Report at 06:00 UTC+3.
 ```
+
+AutShift asks questions and sends reports in the language of your request. Sending `$autshift` on its own keeps the conversation's language. You can also ask for replies in a different language.
 
 If there's no plan, AutShift offers to draft one and waits for your approval. If you send `$autshift` without a report time, the coordinator asks when you'd like an update and starts work on the approved plan while you decide.
 
@@ -81,6 +83,6 @@ python -B -m unittest discover -s tests -v
 
 ## Further reading
 
-The skill responds in your language. Its reference files are in Russian.
+The skill instructions and reference files are in English.
 
 [Coordinator instructions](skills/autshift/SKILL.md) · [Example requests](skills/autshift/references/requests.md) · [Resource checks](skills/autshift/references/resources.md) · [Resuming work](skills/autshift/references/continuity.md)
